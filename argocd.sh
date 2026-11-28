@@ -25,3 +25,22 @@ export ARGO_PWD='kubectl -n argocd get secret argocd-initial-admin-secret -o jso
 echo $ARGO_PWD
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
 #The above command to provide password to access argo cd
+
+install helm
+
+
+helm install prometheus oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
+
+kubectl get pods
+kubectl --namespace default get secrets prometheus-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+
+kubectl get svc
+kubectl patch svc prometheus-grafana -p '{"spec":{"type":"LoadBalancer"}}'
+kubectl  patch svc prometheus-kube-prometheus-prometheus -p '{"spec":{"type":"LoadBalancer"}}'
+
+
+access both promethus & grafana dashboards
+cd alert-config/
+vim alert-config.yaml
+
+git clone https://github.com/mustafaprojectsindevops/kubernetes.git

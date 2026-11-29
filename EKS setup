@@ -53,6 +53,7 @@ eksctl create nodegroup \
   --appmesh-access \
   --alb-ingress-access
 
+aws eks update-kubeconfig --name EKS-1 --region ap-south-1
 
 eksctl get cluster --region ap-south-1
 kubectl get nodes

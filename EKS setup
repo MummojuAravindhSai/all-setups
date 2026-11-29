@@ -39,13 +39,13 @@ eksctl create nodegroup \
   --cluster EKS-1 \
   --region ap-south-1 \
   --name node2 \
-  --node-type t3.medium \
-  --nodes 3 \
+  --node-type c7i-flex.large \
+  --nodes 2 \
   --nodes-min 2 \
   --nodes-max 4 \
   --node-volume-size 20 \
   --ssh-access \
-  --ssh-public-key mustafakey-pair \
+  --ssh-public-key ekskey-pair \
   --managed \
   --asg-access \
   --external-dns-access \

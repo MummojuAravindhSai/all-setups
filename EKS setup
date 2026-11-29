@@ -15,3 +15,7 @@ sudo install -m 0755 /tmp/eksctl /usr/local/bin && rm /tmp/eksctl
 ----------------------------------------------------------------------------------
 kubectl
 curl -O https://s3.us-west-2.amazonaws.com/amazon-eks/1.36.2/2026-07-05/bin/linux/amd64/kubectl
+
+-----------------------------------------------------------------------------------
+aws cli
+curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash

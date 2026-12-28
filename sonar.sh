@@ -15,4 +15,4 @@ su - sonar
 
 using docker
 
-docker run -d --name sonar -p 9000:9000 Sonarqube:lts-communit
+docker run -d --name sonar -p 9000:9000 sonarqube:lts-community
